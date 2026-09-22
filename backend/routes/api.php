@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\Product3dController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -43,6 +44,11 @@ Route::prefix("admin/products")->group(function(){
     Route::put('/update/{id}', [ProductController::class, 'update']); 
     Route::delete('/delete/{id}', [ProductController::class, 'destroy']);
     Route::post('/upload-image', [ProductController::class, 'uploadImage']);
+    Route::post('/{product}/3d', [Product3dController::class, 'store']);
+    Route::get('/{product}/3d/status', [Product3dController::class, 'status']);
+    Route::post('{product}/3d/callback', [Product3dController::class, 'callback'])
+    ->middleware('verify.callback.secret')
+    ->name('product3d.callback');
 });
 
 Route::prefix("shop/products")->group(function(){
@@ -73,3 +79,4 @@ Route::prefix('order')->group(function(){
     Route::get("/admin/{orderId}", [OrderController::class, 'getAdminOrderDetails']);
     Route::put("/admin/update/{orderId}", [OrderController::class, 'updateOrderStatus']);
 });
+

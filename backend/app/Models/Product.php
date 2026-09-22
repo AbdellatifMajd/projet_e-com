@@ -25,4 +25,8 @@ protected $fillable = [
         'salePrice',
         'totalStock',
     ];
+
+    public function product3ds(){
+        return $this->hasOne(Product3D::class);
+    }
 }

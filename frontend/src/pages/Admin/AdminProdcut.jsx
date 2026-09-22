@@ -12,6 +12,7 @@ import {
   TableHead,
   TableRow,
   Stack,
+  Skeleton,
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import AddIcon from "@mui/icons-material/Add";
@@ -105,7 +106,9 @@ function AdminProdcut() {
             ) : (
               <TableRow>
                 <TableCell colSpan={5} align="center">
-                  No products found.
+                  <Skeleton width={'40%'}/>
+                  <Skeleton width={'60%'}/>
+                  <Skeleton />
                 </TableCell>
               </TableRow>
             )}

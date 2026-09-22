@@ -20,6 +20,7 @@ import ShopCheckout from "./components/Shop/ShopCheckout";
 import AdminOrders from "./pages/Admin/AdminOrders";
 import PaypalReturnPage from "./components/paypal/PaypalReturnPage";
 import PaypalSuccessPage from "./components/paypal/PaypalSuccessPage";
+import Product3DStatus from "./components/Admin/Product3DStatus";
 
 function App() {
   const { isAuthenticated, user, isLoading } = useSelector((state) => state.auth);
@@ -127,6 +128,8 @@ function App() {
           <Route path="paypal-return" element={<PaypalReturnPage />}/>
           <Route path="payment-success" element={<PaypalSuccessPage />}/>
         </Route>
+
+        <Route path="/admin/products/:productId/3d/status" element={<Product3DStatus />}/>
       </Routes>
     </>
   );

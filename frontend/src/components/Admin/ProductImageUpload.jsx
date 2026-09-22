@@ -6,21 +6,40 @@ import {
   CircularProgress,
 } from "@mui/material";
 import { FileIcon, UploadCloudIcon } from "lucide-react";
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import { useDispatch, useSelector } from "react-redux";
 import { uploadImageToCloudinary } from "@/store/AdminProductSlice";
 
-function ProductImageUpload({ imageFile, setImageFile }) {
+function ProductImageUpload({
+  imageFile,
+  setImageFile,
+  setFormData,
+  multiple,
+  handleSelectedPhotos
+}) {
   const inputRef = useRef(null);
-  const { imageLoading } = useSelector(
-    (state) => state.adminProduct,
-  );
+  const dispatch = useDispatch();
+  const { imageLoading } = useSelector((state) => state.adminProduct);
 
-
-  const handleImageFileChange = (event) => {
-    const selectedFile = event.target.files?.[0];
-    if (selectedFile) setImageFile(selectedFile);
+  const handleImageFileChange = async (event) => {
+    const selectedFiles = Array.from(event.target.files || []);
+    if (multiple) {
+      if (selectedFiles.length > 0) {
+        handleSelectedPhotos(selectedFiles);
+      }
+      event.target.value = "";
+    } else {
+      setImageFile(selectedFiles[0]);
+      try {
+        const result = await dispatch(
+          uploadImageToCloudinary(selectedFiles[0]),
+        ).unwrap();
+        setFormData((prev) => ({ ...prev, image: result.imageUrl }));
+      } catch (error) {
+        console.error("Image upload error:", error);
+      }
+    }
   };
 
   const handleDragOver = (event) => {
@@ -29,9 +48,12 @@ function ProductImageUpload({ imageFile, setImageFile }) {
 
   const handleDrop = (event) => {
     event.preventDefault();
-    const droppedFile = event.dataTransfer.files?.[0];
-    if (droppedFile) {
-      setImageFile(droppedFile);
+    if (multiple) {
+      const droppedFiles = Array.from(event.dataTransfer.files || []);
+      if (droppedFiles.length > 0) handleSelectedPhotos(droppedFiles);
+    } else {
+      const droppedFile = event.dataTransfer.files?.[0];
+      if (droppedFile) setImageFile(droppedFile);
     }
   };
 
@@ -55,6 +77,7 @@ function ProductImageUpload({ imageFile, setImageFile }) {
           accept="image/*"
           className="hidden"
           ref={inputRef}
+          multiple={multiple}
           onChange={handleImageFileChange}
         />
 

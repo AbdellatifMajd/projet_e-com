@@ -5,7 +5,7 @@ const initialState = {
   isLoading: true,
   productList: [],
   error: "",
-  imageLoading: false, 
+  imageLoading: false,
   uploadedImageUrl: "",
 };
 
@@ -30,14 +30,14 @@ export const addNewProduct = createAsyncThunk(
       const response = await axios.post(
         "http://localhost:8000/api/admin/products/add",
         formData,
-        { withCredentials: true }
+        { withCredentials: true },
       );
       return response?.data;
     } catch (error) {
-      console.error("addNewProduct error:", error.response?.data); 
+      console.error("addNewProduct error:", error.response?.data);
       return rejectWithValue(error.response?.data);
     }
-  }
+  },
 );
 
 export const uploadImageToCloudinary = createAsyncThunk(
@@ -50,30 +50,31 @@ export const uploadImageToCloudinary = createAsyncThunk(
       const response = await axios.post(
         "http://localhost:8000/api/admin/products/upload-image",
         data,
-        { withCredentials: true }
+        { withCredentials: true },
       );
 
       return response?.data;
     } catch (error) {
       return rejectWithValue(error.response?.data);
     }
-  }
+  },
 );
 
 export const updateProduct = createAsyncThunk(
   "admin/updateProduct",
   async ({ id, formData }, { rejectWithValue }) => {
     try {
-      console.log("id: ", id)
       const response = await axios.put(
         `http://localhost:8000/api/admin/products/update/${id}`,
         formData,
-        { withCredentials: true }
+        {
+          withCredentials: true,
+        }
       );
-      return response?.data;
-    } catch (error) {
-      return rejectWithValue(error.response?.data);
-    }
+      return response.data;
+    } 
+    catch (error) {  
+      return rejectWithValue(error.response)}
   }
 );
 
@@ -83,15 +84,14 @@ export const deleteProduct = createAsyncThunk(
     try {
       const response = await axios.delete(
         `http://localhost:8000/api/admin/products/delete/${id}`,
-        { withCredentials: true }
+        { withCredentials: true },
       );
       return response?.data;
     } catch (error) {
       return rejectWithValue(error.response?.data);
     }
-  }
+  },
 );
-
 
 const AdminProductSlice = createSlice({
   name: "adminProduct",
@@ -100,7 +100,8 @@ const AdminProductSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchAllAdminProducts.pending, (state) => {
-        state.productList = null;
+        state.productList = [];
+        state.isLoading = true;
       })
       .addCase(fetchAllAdminProducts.fulfilled, (state, action) => {
         state.isLoading = false;
@@ -108,12 +109,12 @@ const AdminProductSlice = createSlice({
       })
       .addCase(fetchAllAdminProducts.rejected, (state, action) => {
         state.isLoading = false;
-        state.productList = null;
+        state.productList = [];
         state.error = action.payload;
       })
 
       .addCase(addNewProduct.pending, (state) => {
-        state.productList = null;
+        state.productList = [];
       })
       .addCase(addNewProduct.fulfilled, (state, action) => {
         state.isLoading = false;
@@ -121,11 +122,11 @@ const AdminProductSlice = createSlice({
       })
       .addCase(addNewProduct.rejected, (state, action) => {
         state.isLoading = false;
-        state.productList = null;
+        state.productList = [];
         state.error = action.payload;
       })
 
-        .addCase(uploadImageToCloudinary.pending, (state) => {
+      .addCase(uploadImageToCloudinary.pending, (state) => {
         state.imageLoading = true;
       })
       .addCase(uploadImageToCloudinary.fulfilled, (state, action) => {
@@ -135,10 +136,19 @@ const AdminProductSlice = createSlice({
       .addCase(uploadImageToCloudinary.rejected, (state, action) => {
         state.imageLoading = false;
         state.error = action.payload;
+      })
+
+      .addCase(updateProduct.pending, (state) => {
+        state.imageLoading = true;
+      })
+      .addCase(updateProduct.fulfilled, (state) => {
+        state.imageLoading = false;
+      })
+      .addCase(updateProduct.rejected, (state, action) => {
+        state.imageLoading = false;
+        state.error = action.payload;
       });
-    }
+  },
 });
-
-
 
 export default AdminProductSlice.reducer;

@@ -97,14 +97,15 @@ public function update(Request $request, int $id){
             'title' => "required|string|max:255", 
             'description' => "nullable|string", 
             'price' => "required|numeric|min:0", 
-            'salePrice' => "nullable|numeric|min:0", 
+            'discount' => "nullable|numeric|min:0", 
             'totalStock' => "required|integer|min:0", 
             'imageUrl' => "nullable|string",
             'category' => "nullable|string|max:255", 
             'brand' => "nullable|string|max:255"
         ]);
 
-        $product->update($validatedProducts);
+        $salePrice =  $validatedProducts['price'] * (1 - $validatedProducts['discount'] / 100);
+        $product->update([...$validatedProducts, 'salePrice' => $salePrice]);
 
         return response()->json([
             'message' => 'Product updated successfully',
@@ -113,8 +114,7 @@ public function update(Request $request, int $id){
 
     } catch (\Exception $e) {
         return response()->json([
-            'message' => 'An error occurred while updating product',
-            'error' => $e->getMessage()
+            'message' => $e->getMessage(),
         ], 400);
     }
 }

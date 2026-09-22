@@ -1,5 +1,13 @@
 import React from "react";
-import { Button, MenuItem, Select, TextareaAutosize, TextField } from "@mui/material";
+import {
+  Button,
+  MenuItem,
+  Select,
+  TextareaAutosize,
+  TextField,
+} from "@mui/material";
+import { useLocation } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 const renderInputsByComponentType = (item, formData, setFormData) => {
   const value = formData[item.name] || "";
@@ -44,13 +52,13 @@ const renderInputsByComponentType = (item, formData, setFormData) => {
       return (
         <Select
           value={value}
-          onChange={(e) =>{
+          onChange={(e) => {
             console.log("Selected:", e.target.value);
             setFormData({
               ...formData,
               [item.name]: e.target.value,
-            })}
-          }
+            });
+          }}
           fullWidth
           displayEmpty
         >
@@ -77,8 +85,11 @@ function CommonForm({
   setFormData,
   onSubmit,
   buttonText,
-  isBtnDisabled
+  isBtnDisabled,
+  onClick,
+  button3dGen,
 }) {
+  const { user } = useSelector((state) => state.auth);
   return (
     <form onSubmit={onSubmit} className="w-full mx-auto">
       <div className="space-y-4 mb-6 w-full mt-3">
@@ -89,16 +100,30 @@ function CommonForm({
         ))}
       </div>
 
-      <Button
-      disabled={isBtnDisabled}
-        variant="contained"
-        type="submit"
-        size="large"
-        fullWidth
-        sx={{ py: 1.5, px: 2 }}
-      >
-        {buttonText}
-      </Button>
+      {user?.role !== "admin" ? (
+        <Button
+          disabled={isBtnDisabled}
+          variant="contained"
+          type="submit"
+          size="large"
+          fullWidth
+          sx={{ py: 1.5, px: 2 }}
+        >
+          {buttonText}
+        </Button>
+      ) : (
+        <Button
+          disabled={button3dGen == 'continue to 3d generation' ? isBtnDisabled : ""}
+          variant="contained"
+          type={button3dGen == "update" ? "submit" : "button"}
+          onClick={button3dGen == "continue to 3d generation" ? onClick : undefined}
+          size="large"
+          fullWidth
+          sx={{ py: 1.5, px: 2 }}
+        >
+          {button3dGen}
+        </Button>
+      )}
     </form>
   );
 }

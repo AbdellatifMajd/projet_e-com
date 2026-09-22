@@ -1,3 +1,5 @@
+import { AlertTriangle, CheckCircle2, Clock, Loader2, UploadCloud } from "lucide-react";
+
 export const registerFormControls = [
   {
     name: "username",
@@ -148,3 +150,37 @@ export const PERIOD_OPTIONS = [
   { value: 90, label: "Last 90 days" },
   { value: 365, label: "Last 12 months" },
 ];
+
+export const STATUS_CONFIG = {
+  uploading: {
+    label: "Uploading photos...",
+    icon: UploadCloud,
+    tone: "text-blue-600 bg-blue-50 border-blue-200",
+    barColor: "bg-blue-600",
+  },
+  pending: {
+    label: "Waiting for processing...",
+    icon: Clock,
+    tone: "text-amber-600 bg-amber-50 border-amber-200",
+    barColor: "bg-amber-500",
+  },
+  processing: {
+    label: "3D reconstruction in progress...",
+    icon: Loader2,
+    tone: "text-blue-600 bg-blue-50 border-blue-200",
+    barColor: "bg-blue-600",
+    spin: true,
+  },
+  done: {
+    label: "3D model ready",
+    icon: CheckCircle2,
+    tone: "text-emerald-600 bg-emerald-50 border-emerald-200",
+    barColor: "bg-emerald-600",
+  },
+  error: {
+    label: "An error occurred",
+    icon: AlertTriangle,
+    tone: "text-red-600 bg-red-50 border-red-200",
+    barColor: "bg-red-600",
+  },
+};

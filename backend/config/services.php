@@ -31,4 +31,8 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'product3d' => [
+        'callback_secret' => env('PRODUCT3D_CALLBACK_SECRET'),
+    ],
+
 ];
