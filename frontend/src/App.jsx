@@ -21,9 +21,12 @@ import AdminOrders from "./pages/Admin/AdminOrders";
 import PaypalReturnPage from "./components/paypal/PaypalReturnPage";
 import PaypalSuccessPage from "./components/paypal/PaypalSuccessPage";
 import Product3DStatus from "./components/Admin/Product3DStatus";
+import ScrollAnimationPage from "./pages/ScrollAnimationPage";
 
 function App() {
-  const { isAuthenticated, user, isLoading } = useSelector((state) => state.auth);
+  const { isAuthenticated, user, isLoading } = useSelector(
+    (state) => state.auth,
+  );
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -66,13 +69,17 @@ function App() {
         <Route
           path="/"
           element={
-            <CheckAuth
-              isAuthenticated={isAuthenticated}
-              user={user}
-              isLoading={isLoading}
-            >
-              {/* remplace par ton élément home, ex: <Home /> ou une redirection */}
-            </CheckAuth>
+            isAuthenticated ? (
+              <CheckAuth
+                isAuthenticated={isAuthenticated}
+                user={user}
+                isLoading={isLoading}
+              >
+                {null}
+              </CheckAuth>
+            ) : (
+              <ScrollAnimationPage />
+            )
           }
         />
 
@@ -121,15 +128,19 @@ function App() {
             </CheckAuth>
           }
         >
-          <Route path="home" element={<ShopHome />}/>
-          <Route path="product/:id" element={<ShopProductDetails />}/>
-          <Route path="checkout" element={<ShopCheckout />}/>
-          <Route path="account" element={<ShopAccount />}/>
-          <Route path="paypal-return" element={<PaypalReturnPage />}/>
-          <Route path="payment-success" element={<PaypalSuccessPage />}/>
+          <Route path="home" element={<ShopHome />} />
+          <Route path="product/:id" element={<ShopProductDetails />} />
+          <Route path="checkout" element={<ShopCheckout />} />
+          <Route path="account" element={<ShopAccount />} />
+          <Route path="paypal-return" element={<PaypalReturnPage />} />
+          <Route path="payment-success" element={<PaypalSuccessPage />} />
         </Route>
 
-        <Route path="/admin/products/:productId/3d/status" element={<Product3DStatus />}/>
+        <Route
+          path="/admin/products/:productId/3d/status"
+          element={<Product3DStatus />}
+        />
+        <Route path="/scroll-animation" element={<ScrollAnimationPage />} />
       </Routes>
     </>
   );
