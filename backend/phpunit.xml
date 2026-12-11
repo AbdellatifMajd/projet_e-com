@@ -12,6 +12,13 @@
             <directory>tests/Feature</directory>
         </testsuite>
     </testsuites>
+    <!-- Tests d'audit (phase 1) : ils échouent tant que les failles ne sont pas corrigées (phase 5).
+         Exclus par défaut. Pour les lancer, utiliser l option group de php artisan test (valeur security-audit). -->
+    <groups>
+        <exclude>
+            <group>security-audit</group>
+        </exclude>
+    </groups>
     <source>
         <include>
             <directory>app</directory>

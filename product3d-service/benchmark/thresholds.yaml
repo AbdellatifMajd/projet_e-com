@@ -1,0 +1,23 @@
+# Seuils d'acceptation PROPOSÉS (phase 2). Justification : docs/benchmark/protocole.md §5.
+# Ils seront confrontés au jury humain lors du premier passage GPU, puis figés par ADR.
+
+hard:                                   # chaque cas doit satisfaire TOUS ces seuils
+  input_iou_min: 0.92                   # silhouette sur chaque photo d'entrée (≈ 4 % d'erreur radiale)
+  near_view_deg: 45                     # une vue tenue à l'écart est « proche » à ≤ 45° d'une entrée
+  near_held_out_iou_min: 0.88           # médiane IoU sur les vues proches non fournies au modèle
+  proportion_error_max: 0.05            # rapports largeur/hauteur vs dimensions du commerçant
+  input_delta_e_mean_color_max: 5.0     # ΔE2000 de la couleur moyenne, exposition compensée
+  fscore_min: 0.80                      # F-score à 1 % de la diagonale, si scan de référence
+  glb_mb_max: 10                        # poids du GLB livré (mobile, 4G)
+  generation_seconds_max: 600           # au-delà, le cas est compté comme un échec
+
+acceptance:                             # verdict par (modèle, nombre de photos)
+  success_rate_min:
+    3: 0.80
+    4: 0.85
+    5: 0.90
+  p95_seconds_max: 300
+  gpu_cost_usd_max: 0.15                # coût GPU médian par génération (hors stockage)
+  # Renseignés à la main après le jury (non calculables automatiquement) :
+  human_median_fidelity_min: 4          # médiane des notes 1-5 (forme, motifs, couleurs)
+  qc_false_accept_max: 0.05             # cas acceptés par le contrôle auto mais jugés non publiables

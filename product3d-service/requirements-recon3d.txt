@@ -1,0 +1,11 @@
+# Dépendances CPU du paquet recon3d et du harnais de benchmark (versions testées).
+# Les modèles IA ont chacun leur propre environnement : voir benchmark/README.md.
+numpy==2.5.3
+scipy==1.18.1
+trimesh==5.2.4
+pillow==13.0.0
+opencv-python-headless==5.0.0.93   # >= 4.7 requis pour cv2.aruco.CharucoDetector
+scikit-image==0.26.0
+PyYAML==6.0.3
+fast-simplification==0.2.0
+pytest==9.1.1

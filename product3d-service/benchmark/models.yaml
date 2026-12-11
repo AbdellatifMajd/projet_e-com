@@ -1,0 +1,42 @@
+# Modèles comparés. {inputs}, {out} et {adapters} sont remplacés par le harnais.
+# Chaque commande s'exécute dans l'environnement isolé du modèle (conda ou conteneur) :
+# adapter le préfixe (« conda run -n trellis2 python ... » ou « docker run ... ») au serveur GPU.
+
+models:
+  visual_hull:
+    builtin: visual_hull
+    privileged: true            # utilise les poses de la mire : référence et auto-test, pas un candidat
+    license: "—"
+
+  trellis2_single:
+    command: ["conda", "run", "-n", "trellis2", "python", "{adapters}/trellis2.py",
+              "--inputs", "{inputs}", "--out", "{out}"]
+    up_axes: ["+y", "+z"]       # orientation de sortie à confirmer au premier passage
+    license: MIT
+
+  trellis_multi_stochastic:
+    command: ["conda", "run", "-n", "trellis", "python", "{adapters}/trellis_multi.py",
+              "--inputs", "{inputs}", "--out", "{out}", "--mode", "stochastic"]
+    up_axes: ["+y", "+z"]
+    license: MIT
+
+  trellis_multi_multidiffusion:
+    command: ["conda", "run", "-n", "trellis", "python", "{adapters}/trellis_multi.py",
+              "--inputs", "{inputs}", "--out", "{out}", "--mode", "multidiffusion"]
+    up_axes: ["+y", "+z"]
+    license: MIT
+
+  hunyuan3d_2mv_left270:
+    command: ["conda", "run", "-n", "hunyuan3d", "python", "{adapters}/hunyuan3d_mv.py",
+              "--inputs", "{inputs}", "--out", "{out}", "--left-azimuth", "270"]
+    up_axes: ["+y"]
+    license: "Tencent Hunyuan 3D 2.0 Community (exclut UE, Royaume-Uni, Corée du Sud)"
+
+  hunyuan3d_2mv_left90:
+    command: ["conda", "run", "-n", "hunyuan3d", "python", "{adapters}/hunyuan3d_mv.py",
+              "--inputs", "{inputs}", "--out", "{out}", "--left-azimuth", "90"]
+    up_axes: ["+y"]
+    license: "Tencent Hunyuan 3D 2.0 Community (exclut UE, Royaume-Uni, Corée du Sud)"
+
+  # À ajouter quand leur code sera publié ou évalué (voir docs/research) :
+  # sam3d_objects (SAM License, accès sur demande), mv_sam3d, reconviagen (code non publié).

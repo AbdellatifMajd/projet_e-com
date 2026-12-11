@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+# Données et résultats du benchmark (photos d'objets, scans, GLB) : stockage objet, pas Git
+benchmark/data/
+benchmark/results/
+data/
+results/
+.venv-recon3d/
